@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issah Lee Aspirin Plarisan | Virtual Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-navy: #0D1B3D;
+            --primary-blue: #0B5CFF;
+            --accent-blue: #2E7DFF;
+            --light-blue: #B6D4FF;
+            --off-white: #F2F4F7;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--off-white);
+            color: var(--primary-navy);
+            line-height: 1.6;
+            font-weight: 400; /* Regular */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700; /* Bold */
+            color: var(--primary-navy);
+        }
+
+        h4, h5, .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600; /* Semibold */
+            color: var(--primary-blue);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(13, 27, 61, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-navy);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 0;
+            background-color: var(--light-blue);
+            border-bottom: 5px solid var(--primary-navy);
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: right;
+        }
+
+        .hero-image img {
+            max-width: 350px;
+            border-radius: 50%;
+            border: 8px solid var(--white);
+            box-shadow: 0 10px 25px rgba(13, 27, 61, 0.15);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-navy);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-blue);
+            margin: 10px auto 0;
+        }
+
+        /* Resume Grid */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(13, 27, 61, 0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .card .date {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* Skills & Info */
+        .skills-list, .contact-list {
+            list-style: none;
+        }
+
+        .skills-list li, .contact-list li {
+            background-color: var(--white);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid var(--primary-navy);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            .hero-image img {
+                max-width: 250px;
+            }
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">Issah<span>Lee</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container" style="display: flex; align-items: center; flex-wrap: wrap;">
+            <div class="hero-content">
+                <h1>Issah Lee Aspirin Plarisan</h1>
+                <h2>Virtual Assistant</h2>
+                <p>I don't just assist, I help your business grow. I help busy professionals and businesses save time, stay organized, and focus on what matters most.</p>
+                <a href="#contact" class="btn">Send Me A Message</a>
+            </div>
+            <div class="hero-image">
+                <img src="photo.png" alt="Issah Lee Aspirin Plarisan">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h3 class="section-title">Professional Summary</h3>
+        <div class="card">
+            <ul>
+                <li>Dedicated worker with experience in serving the community, guiding teams, and handling busy work environments[cite: 1].</li>
+                <li>Aims to contribute to a workplace through steady performance and a positive attitude[cite: 1].</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="container">
+        <h3 class="section-title">Experience & Education</h3>
+        <div class="resume-grid">
+            
+            <!-- Work Experience -->
+            <div>
+                <h4 style="font-size: 1.8rem; margin-bottom: 20px; color: var(--primary-navy);">Work Experience</h4>
+                
+                <div class="card">
+                    <h4>BLGU- SK Chairperson</h4>
+                    <p class="date">October 2023 - Present[cite: 1]</p>
+                    <ul>
+                        <li>Dedicated public servant involved in planning community events, guiding youth initiatives, and supporting local development efforts[cite: 1].</li>
+                        <li>Committed to meaningful service and positive impact[cite: 1].</li>
+                        <li>Community-focused public servant with experience in coordinating programs, assisting local groups, and supporting projects that help residents[cite: 1].</li>
+                        <li>Driven by service and community improvement[cite: 1].</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Local Store Manager</h4>
+                    <p class="date">Mar 2021- Dec 2022[cite: 1]</p>
+                    <ul>
+                        <li>Fast food store manager skilled in leading crews, handling daily tasks, and keeping service quick and friendly[cite: 1].</li>
+                        <li>Known for maintaining order during rush hours and supporting team growth[cite: 1].</li>
+                        <li>Experienced local store manager with hands-on leadership in daily fast food operations, team supervision, and customer care[cite: 1].</li>
+                        <li>Focused on smooth service flow and consistent store performance[cite: 1].</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div id="education">
+                <h4 style="font-size: 1.8rem; margin-bottom: 20px; color: var(--primary-navy);">Education</h4>
+                
+                <div class="card">
+                    <h4>Bachelor of Science in Hospitality Management[cite: 1]</h4>
+                    <p class="date">Saint Paul University Surigao | Aug 2021-Aug 2024[cite: 1]</p>
+                    <ul>
+                        <li>Program that equips students with operational, managerial, and entrepreneurial skills for the global tourism and hotel sectors[cite: 1].</li>
+                        <li>It blends business theory with hands-on training in culinary arts, accommodations, and event planning[cite: 1].</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Science, Technology, Engineering, and Mathematics (Stem Strand)[cite: 1]</h4>
+                    <p class="date">Loreto National High School (A Stand Alone Senior high School) | June 2016 April 2018[cite: 1]</p>
+                    <ul>
+                        <li>designed to equip students with strong analytical, logical, and problem-solving skills to prepare them for science and technology-related college degrees and high-demand careers.[cite: 1].</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Additional Information Section -->
+    <section class="container">
+        <h3 class="section-title">Skills & Achievements</h3>
+        <div class="resume-grid">
+            <ul class="skills-list">
+                <li><strong>Technical Skills:</strong> Guest service operations, reservation handling, event coordination, basic accounting[cite: 1]</li>
+                <li><strong>Languages:</strong> English, Bisaya, Filipino[cite: 1]</li>
+            </ul>
+            <ul class="skills-list">
+                <li><strong>Certifications:</strong> Professional Civil Service Eligibility, McDonald's Leadership Award[cite: 1]</li>
+                <li><strong>Awards/Activities:</strong> Honored with the "Sangguniang Kabataan Excellence" Award for community programs.[cite: 1]</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: var(--light-blue); margin-top: 40px;">
+        <div class="container">
+            <h3 class="section-title">Let's work together!</h3>
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <p style="margin-bottom: 20px; font-weight: 600;">Professional Support. Personal Commitment. Powerful Results.</p>
+                <ul class="contact-list" style="text-align: left;">
+                    <li><strong>Email:</strong> issahleeplarisan27@gmail.com / issahleeplarisan27@gmaul.com[cite: 1]</li>
+                    <li><strong>Phone:</strong> 09660268929</li>
+                    <li><strong>TikTok:</strong> @issah2707</li>
+                    <li><strong>Location:</strong> P-3, San Juan, Loreto, Dinagat Islands[cite: 1]</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Helping you focus, I'll handle the rest. &copy; 2026 Issah Lee Aspirin Plarisan.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
